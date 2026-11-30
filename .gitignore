@@ -10,3 +10,6 @@ build/
 *.csv
 *.zip
 /data/
+
+*.pbix
+**/.pbi/

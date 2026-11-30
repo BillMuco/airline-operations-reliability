@@ -1,0 +1,108 @@
+table gold_airport_monthly
+	lineageTag: 93f5050c-f8b7-4afc-8cb2-0167aec9d3a8
+
+	column _source_month
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 052caf31-29db-4fcc-8f60-4d90a1a359e6
+		summarizeBy: none
+		sourceColumn: _source_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column scheduled_flights
+		dataType: int64
+		lineageTag: 031ff9ca-c6a3-47fa-9810-5897ae110933
+		summarizeBy: sum
+		sourceColumn: scheduled_flights
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cancellation_pct
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 631c3a85-4f84-45ac-b091-7154e6a8a713
+		summarizeBy: sum
+		sourceColumn: cancellation_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column origin_airport
+		dataType: string
+		lineageTag: 0404e5aa-892d-40e1-9d8e-33e1d8688efe
+		summarizeBy: none
+		sourceColumn: origin_airport
+
+		annotation SummarizationSetBy = Automatic
+
+	column origin_city
+		dataType: string
+		lineageTag: 9931d79c-fb18-4db4-bfcd-e4ed00fdc9a7
+		summarizeBy: none
+		sourceColumn: origin_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column cancelled_flights
+		dataType: int64
+		formatString: 0
+		lineageTag: cf82c007-0e71-4f4a-9a21-30578844958d
+		summarizeBy: sum
+		sourceColumn: cancelled_flights
+
+		annotation SummarizationSetBy = Automatic
+
+	column completed_departures
+		dataType: int64
+		formatString: 0
+		lineageTag: c1179337-a28d-47cf-ab52-b2e1dcce335a
+		summarizeBy: sum
+		sourceColumn: completed_departures
+
+		annotation SummarizationSetBy = Automatic
+
+	column on_time_departures
+		dataType: int64
+		formatString: 0
+		lineageTag: a7705982-6e6b-41bc-8c90-e67655e36272
+		summarizeBy: sum
+		sourceColumn: on_time_departures
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_departure_delay_signed_minutes
+		dataType: double
+		lineageTag: 2d0f0736-2658-44d4-9f7b-2e4957b1270b
+		summarizeBy: sum
+		sourceColumn: avg_departure_delay_signed_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column on_time_departure_pct
+		dataType: double
+		lineageTag: 447cb6a3-17ed-4303-96c7-76a9cf5d1641
+		summarizeBy: sum
+		sourceColumn: on_time_departure_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition gold_airport_monthly = m
+		mode: import
+		source =
+				let
+				    Source = DatabricksMultiCloud.Catalogs("YOUR-WORKSPACE.cloud.databricks.com", "/sql/1.0/warehouses/YOUR-WAREHOUSE-ID", [Catalog = "", Database = ""]),
+				    workspace_Database = Source{[Name="workspace",Kind="Database"]}[Data],
+				    airline_ops_Schema = workspace_Database{[Name="airline_ops",Kind="Schema"]}[Data],
+				    gold_airport_monthly_Table = airline_ops_Schema{[Name="gold_airport_monthly",Kind="Table"]}[Data]
+				in
+				    gold_airport_monthly_Table
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,21 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["gold_airline_monthly","gold_airport_monthly","gold_route_monthly","dim_source_month"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table gold_airline_monthly
+ref table gold_airport_monthly
+ref table gold_route_monthly
+ref table dim_source_month
+
+ref cultureInfo en-US

@@ -1,0 +1,49 @@
+table dim_source_month
+	lineageTag: 568b3798-2683-424b-b662-1caca9ad074b
+
+	measure 'Route Cancellation Rate' =
+
+			DIVIDE(
+			    SUM('gold_route_monthly'[cancelled_flights]),
+			    SUM('gold_route_monthly'[scheduled_flights])
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: fffe2529-ce51-434f-9e21-2f290100da2e
+
+	measure 'Route On-Time Arrival Rate' =
+
+			DIVIDE(
+			    SUM('gold_route_monthly'[on_time_arrivals]),
+			    SUM('gold_route_monthly'[completed_arrivals])
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a19287e6-1f29-4e58-bdcf-0fc44a31117c
+
+	measure 'Route Diversion Rate' =
+
+			DIVIDE(
+			    SUM('gold_route_monthly'[diverted_flights]),
+			    SUM('gold_route_monthly'[scheduled_flights])
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 5fa29ac0-12b3-43ef-bf09-fdcd0ea05f1e
+
+	column source_month
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 1817bcdd-179a-4f49-85d9-155aea6aa993
+		summarizeBy: none
+		sourceColumn: source_month
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_source_month = m
+		mode: directQuery
+		source =
+				let
+				  Source = DatabricksMultiCloud.Catalogs("YOUR-WORKSPACE.cloud.databricks.com", "/sql/1.0/warehouses/YOUR-WAREHOUSE-ID", [Catalog = null, Database = null, QueryTags = null, EnableAutomaticProxyDiscovery = "enabled", Implementation = "2.0", Protocol = null]),
+				  #"Navigation 1" = Source{[Name = "workspace", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "airline_ops", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "dim_source_month", Kind = "Table"]}[Data]
+				in
+				  #"Navigation 3"

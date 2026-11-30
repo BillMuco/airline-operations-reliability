@@ -1,0 +1,11 @@
+relationship 59b41c85-f9dd-25e5-248e-3a88d931f9d1
+	fromColumn: gold_airline_monthly._source_month
+	toColumn: dim_source_month.source_month
+
+relationship 506f1091-cc2f-b34e-c08d-1ce3e7364a13
+	fromColumn: gold_airport_monthly._source_month
+	toColumn: dim_source_month.source_month
+
+relationship 07fbbdf5-7704-40f4-71eb-3adf583b749a
+	fromColumn: gold_route_monthly._source_month
+	toColumn: dim_source_month.source_month
