@@ -8,6 +8,30 @@ BTS monthly CSVs → Unity Catalog Volume → Bronze → Silver → Gold
                                                               └─ Unity Catalog metric view → Genie
 ```
 
+## The enterprise question
+
+An operations leader should be able to ask, “Which month had the highest cancellation rate, and where should we investigate?” and see which data and calculation support the answer. That takes clean data, a shared definition of the metric, access controls, and a way to check the result.
+
+I treated this as a **forward deployed engineering** portfolio exercise. I started with the questions an airline operations team would ask, designed the data and report around those decisions, implemented the pipeline in Python and PySpark, defined and checked metrics in SQL, built the Power BI report, and reviewed Genie's answers before trusting the conclusions.
+
+## How this translates to enterprise AI
+
+Databricks brings batch and streaming ingestion, managed Spark compute, Delta Lake, SQL, Python, analytics, visualization, and AI and machine learning into one platform. Teams can manage those workloads together instead of assembling separate infrastructure for each stage. This project uses monthly batch files, a Databricks SQL warehouse, and Power BI for the report.
+
+Databricks announces [100+ connectors across ingestion, indexing, and live access](https://www.databricks.com/company/newsroom/press-releases/databricks-launches-new-always-genie-autonomous-ai-complex). Examples include [Lakeflow Connect for Gmail](https://docs.databricks.com/gcp/en/ingestion/lakeflow-connect/gmail) and [Google Drive ingestion](https://docs.databricks.com/gcp/en/ingestion/google-drive). [Genie Search and MCP](https://docs.databricks.com/aws/en/genie/genie-ontology/search-index) provide additional ways to find indexed content or access applications live under configured permissions. This project uses public BTS files as its source.
+
+Genie is an AI experience backed by language models. The platform provides the surrounding data, security, and business context. Unity Catalog governs access to data assets, while [Genie Ontology](https://docs.databricks.com/aws/en/genie/genie-ontology) helps Genie find relevant business definitions and data. The airline metric view puts a business rule into executable SQL so it can be reused and inspected.
+
+## Evidence and checks
+
+| Area | Evidence |
+| --- | --- |
+| Pipeline | Reconciled Bronze and Silver row counts for all four reporting months, then checked monthly coverage in the airline, airport, and route Gold summaries. |
+| Metric | Reviewed the SQL and confirmed July's 2.62% cancellation rate against the underlying counts. Genie retrieved and explained the saved result. |
+| AI answer review | Inspected Genie's May-to-August airline comparison SQL and its arrival counts. Flagged a JetBlue route ranking whose displayed order did not follow its stated scoring method. |
+| Report | Checked month slicer behavior, selected-month totals, and all-month trends in Power BI. |
+| Delivery | [GitHub Actions run for the portfolio release](https://github.com/BillMuco/airline-operations-reliability/actions/runs/46501770575) passed code checks and unit tests and deployed the Databricks development bundle. |
+
 ## Data coverage
 
 Source: [Bureau of Transportation Statistics TranStats](https://www.transtats.bts.gov/). The dataset covers four reporting months in 2026. June was outside the uploaded dataset.
