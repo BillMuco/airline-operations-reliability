@@ -71,6 +71,20 @@ Open the [Power BI project](Power%20BI/Airline-Operations-Reliability.pbip) in P
 
 The Unity Catalog metric view defines a reusable cancellation rate. A SQL check returned **2.62% for July 2026**, rounded from **16,530 / 631,970**. Genie Code also retrieved and explained that saved SQL result. Exploratory questions about a specific airline and route can use Silver because the Gold route summary combines airlines.
 
+## Genie evaluation
+
+I used business questions to check the answer, the data source, and the reasoning. An answer that retrieved an existing SQL result and an answer that executed a fresh query provide different evidence.
+
+| Business question | Expected result or check | What Genie returned | Assessment |
+| --- | --- | --- | --- |
+| What was the July cancellation rate across all airlines? | 16,530 divided by 631,970, or 2.62% rounded | 2.62% and the SQL using the metric view | **Pass for retrieval.** Independently checked the rate in SQL. Genie read the existing result. |
+| Which available month had the highest cancellation rate? | July, ahead of April, May, and August | July at 2.62%, with all four rates listed | **Result matches.** The pasted response omitted the SQL, so fresh execution against the metric view remains unverified. |
+| Which airline improved most from May to August? | Compare airlines present in both months using on-time arrivals divided by completed arrivals | G4 led the 12 comparable airlines, up 0.84 percentage points | **Pass for the reported comparison.** Genie showed its SQL and counts. The G4 change reconciles when calculated before rounding. |
+| How did G4's on-time arrival rate change over the available months? | Show April, May, July, and August and identify the direction of change | 75.81%, 72.94%, 69.23%, and 73.79%, respectively | **Partially verified.** May and August match the comparison query. April and July still need an independent SQL check. |
+| Which JetBlue routes contributed most to the May-to-August decline? | Reconcile Silver totals to Gold and rank routes using an explicit, reproducible score | Reported matching totals and a top-ten route list | **Needs correction.** The displayed order is inconsistent if flight volume means August arrivals. The response omitted the volume basis and scores needed to reproduce the ranking. |
+
+For an operations review, I would use July's cancellation rate to decide where to look next. The number of cancellations shows the scale of disruption, and the rate shows how frequent it was relative to flight volume. For airline-specific route questions, the Gold route table combines airlines, so I use the flight-level Silver data and reconcile the airline totals first. A reproducible JetBlue follow-up would rank routes by their August on-time shortfall relative to their own May rate. That comparison estimates a shortfall and leaves the causes open for investigation.
+
 ## CI/CD
 
 [GitHub Actions](.github/workflows/ci-cd.yml) runs Ruff and pytest. Successful runs on `main` can validate and deploy the Databricks development bundle when `DATABRICKS_DEPLOY_ENABLED` is set to `true`, the `DATABRICKS_HOST` repository variable is configured, and the `DATABRICKS_TOKEN` secret is present. Bundle deployment, pipeline execution, and Power BI Service publishing are separate operations.
