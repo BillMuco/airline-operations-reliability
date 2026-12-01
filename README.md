@@ -34,7 +34,7 @@ Genie is an AI experience backed by language models. The platform provides the s
 
 ## Data coverage
 
-Source: [Bureau of Transportation Statistics TranStats](https://www.transtats.bts.gov/). The dataset covers four reporting months in 2026. June was outside the uploaded dataset.
+Source: [U.S. Bureau of Transportation Statistics TranStats — Reporting Carrier On-Time Performance (1987–present)](https://www.transtats.bts.gov/DL_SelectFields.aspx?QO_fu146_anzr=b0-gvzr&gnoyr_VQ=FGJ). The dataset covers four reporting months in 2026. June was outside the uploaded dataset.
 
 | Reporting month | Flight records |
 | --- | ---: |
@@ -43,6 +43,8 @@ Source: [Bureau of Transportation Statistics TranStats](https://www.transtats.bt
 | July | 631,970 |
 | August | 608,389 |
 | **Total** | **2,450,013** |
+
+[Download a 100-row sample of July 2026 flight records](docs/bts-flight-sample-2026-07.csv). This is an eight-column preview of the first 100 source rows, useful for inspecting the data format. Use the complete monthly files from BTS for analysis or pipeline runs. The full project dataset is stored in Databricks.
 
 ## Power BI
 
