@@ -71,6 +71,10 @@ Open the [Power BI project](Power%20BI/Airline-Operations-Reliability.pbip) in P
 
 The Unity Catalog metric view defines a reusable cancellation rate. A SQL check returned **2.62% for July 2026**, rounded from **16,530 / 631,970**. Genie Code also retrieved and explained that saved SQL result. Exploratory questions about a specific airline and route can use Silver because the Gold route summary combines airlines.
 
+## Sample questions for Genie
+
+[Copy nine business questions to ask Genie](docs/genie-sample-questions.md).
+
 ## Genie evaluation
 
 I used business questions to check the answer, the data source, and the reasoning. An answer that retrieved an existing SQL result and an answer that executed a fresh query provide different evidence.
