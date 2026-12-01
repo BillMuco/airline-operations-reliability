@@ -1,5 +1,7 @@
 # Airline Operations Reliability Lakehouse
 
+Created by Bill Godris Muco ([BillMuco on GitHub](https://github.com/BillMuco)).
+
 A Databricks lakehouse project for processing, governing, and analyzing public U.S. airline flight records. Databricks runs the pipeline, stores the Delta tables, and supports SQL and Genie analysis. Power BI is the reporting layer, and GitHub provides version control and CI/CD.
 
 ```text
