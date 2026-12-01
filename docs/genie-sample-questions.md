@@ -15,3 +15,7 @@ These sample prompts use the four reporting months in this project: April, May, 
 | 9. On JetBlue routes with completed arrivals in both May and August, where would the most additional August flights have arrived on time if each route had kept its May on-time rate? | Prioritize routes by estimated shortfall in on-time arrivals. |
 
 See the [Genie evaluation](../README.md#genie-evaluation) for examples of how answers were checked.
+
+## Screenshot
+
+![Nine business questions for Databricks Genie](genie-sample-questions.png)
