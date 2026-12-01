@@ -1,6 +1,6 @@
 # Airline Operations Reliability Lakehouse
 
-An end-to-end data engineering and analytics project built with public U.S. airline on-time performance records, Databricks, Delta Lake, and Power BI.
+A Databricks lakehouse project for processing, governing, and analyzing public U.S. airline flight records. Databricks runs the pipeline, stores the Delta tables, and supports SQL and Genie analysis. Power BI is the reporting layer, and GitHub provides version control and CI/CD.
 
 ```text
 BTS monthly CSVs → Unity Catalog Volume → Bronze → Silver → Gold
@@ -45,6 +45,23 @@ Source: [U.S. Bureau of Transportation Statistics TranStats — Reporting Carrie
 | **Total** | **2,450,013** |
 
 [Download a 100-row sample of July 2026 flight records](docs/bts-flight-sample-2026-07.csv). This is an eight-column preview of the first 100 source rows, useful for inspecting the data format. Use the complete monthly files from BTS for analysis or pipeline runs. The full project dataset is stored in Databricks.
+
+## Databricks demo
+
+The screenshots show a business question in Genie, the comparison across the four reporting months, and the SQL used to check the answer from Gold table counts.
+
+**1. Ask a business question in Genie.** The prompt asks which month had the highest cancellation rate and requests the SQL for verification.
+
+![Genie prompt asking which month had the highest cancellation rate](docs/databricks-genie-question.png)
+
+**2. Review the answer.** July 2026 ranked highest at **2.62%**, based on **16,530 cancellations out of 631,970 scheduled flights**.
+
+![Genie result comparing the four monthly cancellation rates](docs/databricks-genie-results.png)
+
+**3. Inspect the SQL.** The SQL Editor computes each rate by dividing total cancellations by total scheduled flights for the month. These screenshots show the direct Gold-table check. The reusable Unity Catalog metric view is defined separately in [reporting_semantics.sql](sql/reporting_semantics.sql).
+
+![Databricks SQL Editor showing the query and source counts](docs/databricks-sql-verification.png)
+
 
 ## Power BI
 
